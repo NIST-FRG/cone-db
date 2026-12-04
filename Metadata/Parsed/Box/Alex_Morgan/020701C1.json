@@ -9,7 +9,7 @@
     "Thickness (mm)": 1.6,
     "Sample Description": "Samp.10-PC-BFR Samp.Thk. 1.6mm, Run 49",
     "Specimen Prep": "Sample in double density aluminum pan, edge control with a 5 mm lip. Thermal absorber applied.",
-    "Instrument": "NBS Cone Calorimeter",
+    "Instrument": "NIST Cone Calorimeter",
     "Test Date": "2002-07-01",
     "Test Time": "15:31",
     "Operator": "Michael Smith",
@@ -40,7 +40,7 @@
     "Ignition Source": "Spark Igniter",
     "Separation (mm)": null,
     "Test Start Time (s)": null,
-    "Test End Time (s)": null,
+    "Test End Time (s)": 282,
     "MLR EOT Mass (g/m2)": null,
     "End of test criterion": null,
     "Heat of Combustion O2 (MJ/kg)": 13.1,
@@ -165,6 +165,7 @@
     "Data Corrections": [
         "2026-12-04: Sample Mass is the sample-only weight from the pre-test comment (Samp.wt. = 23.5 g). The printed Entered Initial Specimen Mass (25.70 g) and Measured Final Specimen Mass (8.84 g) include the aluminum pan (2.20 g = 25.70 - 23.5). Residual Mass = 8.84 - 2.20 = 6.64 g. The Mass (g) column in the data is the load-cell reading and still includes the pan.",
         "2026-12-04: Surface Area 0.01 m2 as printed (Sample Surface Area : 0.01000 m2); the printed HRRPUA uses it. The specimens were 10 cm diameter disks (0.00785 m2), so HRRPUA per actual exposed area would be 1.27 times higher. Edge Frame False: 'edge control with a 5mm lip' describes the pan lip, not an edge frame.",
-        "2026-12-04: Ignition source not printed; Spark Igniter per the report (ASTM E1354)."
+        "2026-12-04: Ignition source not printed; Spark Igniter per the report (ASTM E1354).",
+        "2026-12-04: Test End Time set to 282 s (printed Test Length 282.53 s). After the test end, post-test noise in the logged HRRPUA reaches 244.1 kW/m2 at 379 s, above the printed peak (222.62 kW/m2 at 163 s). Data after the test end are not valid."
     ]
 }
