@@ -1,0 +1,49 @@
+{
+    "Common Names": "polypropylene, non-halogenated flame retardant (sample PP-NH-15)",
+    "Material ID": "PP-NH15-NISTTN1461",
+    "CAS Number": null,
+    "Trade Name": null,
+    "Model Number": null,
+    "Manufacturer": null,
+    "Country of Origin": null,
+    "Distributor / Harvesting Site": null,
+    "Date Acquired": null,
+    "Description": {
+        "Color": null,
+        "Shape": "Disk",
+        "Finish": null,
+        "Form": null,
+        "Thickness": "1.6 mm and 3.2 mm",
+        "Notes": "Sample PP-NH-15 of the FMEE electronic-housing plastics, Bundy & Ohlemiller, NIST TN 1461 (2004). Class code NH: non-halogenated flame retardant. Tested as 10 cm diameter disks in an aluminum pan at 50 kW/m2. Formulation not given in the data files."
+    },
+    "Categories": {
+        "NFIRS": "Plastic",
+        "Synthetic/ Natural/ Vegetation": "Synthetic",
+        "Copolymer/ Homopolymer/ Composite": null,
+        "Thermoset/ Thermoplastic": "Thermoplastic",
+        "Composite Layers": null,
+        "Additives": {
+            "Plasticizers": {
+                "Name": null,
+                "Weight %": null
+            },
+            "Stabilizer": {
+                "Name": null,
+                "Weight %": null
+            },
+            "Flame Retardant": {
+                "Name": "Non-halogenated (compound not specified)",
+                "Weight %": null
+            },
+            "Colorant": {
+                "Name": null,
+                "Weight %": null
+            },
+            "UV Stabilizer": {
+                "Name": null,
+                "Weight %": null
+            }
+        }
+    },
+    "Molecular Weight": null
+}
