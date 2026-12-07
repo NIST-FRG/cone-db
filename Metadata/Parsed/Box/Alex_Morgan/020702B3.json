@@ -1,11 +1,11 @@
 {
-    "Material ID": "PC-NH1-NISTTN1461",
+    "Material ID": "Polycarbonate-NISTIR7031-FRV1",
     "Material Name": "PC-NH-1",
     "Sample Mass (g)": 33.1,
     "Residual Mass (g)": 6.06,
     "Replicate": 3,
     "Original Testname": "020702B3",
-    "Testname": "PC-NH1-NISTTN1461_Cone_50kW_hor_3mm-Spk-nF_R3",
+    "Testname": "Polycarbonate-NISTIR7031-FRV1_Cone_50kW_hor_3mm-Spk-nF_R3",
     "Thickness (mm)": 3.2,
     "Sample Description": "Samp.7-PC-NH Samp.Thk. 3.2mm, Run 63",
     "Specimen Prep": "Sample in double density aluminum pan, edge control with a 5 mm lip. Thermal absorber applied.",
@@ -16,7 +16,7 @@
     "Director": null,
     "Sponsor": null,
     "Institution": "NIST",
-    "Report Name": "NISTTN1461: Full-Scale Flammability Measures for Electronic Equipment",
+    "Report Name": "NISTIR7031: Bench-Scale Flammability Measures for Electronic Equipment",
     "Original Source": "Box/Alex_Morgan",
     "Preparsed": "2026-11-28 16:43:47",
     "Parsed": "2026-11-28 16:43:56",
@@ -29,12 +29,12 @@
     "Pass Review": null,
     "Published": true,
     "Publications": [
-        "NISTTN1461"
+        "NISTIR7031"
     ],
     "Heat Flux (kW/m2)": 50,
     "Orientation": "HORIZONTAL",
     "C Factor": 0.04390252,
-    "Surface Area (m2)": 0.01,
+    "Surface Area (m2)": 0.00785,
     "Grid": null,
     "Edge Frame": false,
     "Ignition Source": "Spark Igniter",
@@ -162,10 +162,5 @@
         "Time to Sustained Ignition     :    71.87 secs",
         ""
     ],
-    "Data Corrections": [
-        "2026-12-04: Sample Mass is the sample-only weight from the pre-test comment (Samp.wt. = 33.1 g). The printed Entered Initial Specimen Mass (35.30 g) and Measured Final Specimen Mass (8.26 g) include the aluminum pan (2.20 g = 35.30 - 33.1). Residual Mass = 8.26 - 2.20 = 6.06 g. The Mass (g) column in the data is the load-cell reading and still includes the pan.",
-        "2026-12-04: Surface Area 0.01 m2 as printed (Sample Surface Area : 0.01000 m2); the printed HRRPUA uses it. The specimens were 10 cm diameter disks (0.00785 m2), so HRRPUA per actual exposed area would be 1.27 times higher. Edge Frame False: 'edge control with a 5mm lip' describes the pan lip, not an edge frame.",
-        "2026-12-04: Ignition source not printed; Spark Igniter per the report (ASTM E1354).",
-        "2026-12-04: Filed as PC-NH-1 (3.2 mm). The printout says 'Samp.7-PC-NH', but 7 is ABS-BFR and PC-NH is 1. Mass (33.1 g), t_ign (72 s), peak (442 kW/m2), THR (62.7 MJ/m2) and final mass (8.26 g) match PC-NH-1 at 3.2 mm (33.0 g, 58 s, 439-499 kW/m2, 64-67 MJ/m2, 8.1-8.4 g), not ABS-BFR-7 (29.6-29.8 g, 37-46 s, 302-335 kW/m2, 31-32 MJ/m2, 3.5-3.6 g). With this, every material/thickness has 3 runs."
-    ]
+    "Data Corrections": []
 }
