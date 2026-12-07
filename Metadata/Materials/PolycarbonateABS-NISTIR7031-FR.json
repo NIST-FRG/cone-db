@@ -1,6 +1,6 @@
 {
-    "Common Names": "polycarbonate, non-halogenated flame retardant (sample PC-NH-1)",
-    "Material ID": "PC-NH1-NISTTN1461",
+    "Common Names": "polycarbonate/ABS blend, phosphorus-based flame retardant (sample PC/ABS-PFR-8)",
+    "Material ID": "PolycarbonateABS-NISTIR7031-FR",
     "CAS Number": null,
     "Trade Name": null,
     "Model Number": null,
@@ -14,12 +14,12 @@
         "Finish": null,
         "Form": null,
         "Thickness": "1.6 mm and 3.2 mm",
-        "Notes": "Sample PC-NH-1 of the FMEE electronic-housing plastics, Bundy & Ohlemiller, NIST TN 1461 (2004). Class code NH: non-halogenated flame retardant. Tested as 10 cm diameter disks in an aluminum pan at 50 kW/m2. Formulation not given in the data files."
+        "Notes": "Sample PC/ABS-PFR-8 of the FMEE electronic-housing plastics, Bundy & Ohlemiller, NIST TN 1461 (2004). Class code PFR: phosphorus-based flame retardant. Tested as 10 cm diameter disks in an aluminum pan at 50 kW/m2. Formulation not given in the data files."
     },
     "Categories": {
         "NFIRS": "Plastic",
         "Synthetic/ Natural/ Vegetation": "Synthetic",
-        "Copolymer/ Homopolymer/ Composite": null,
+        "Copolymer/ Homopolymer/ Composite": "Copolymer",
         "Thermoset/ Thermoplastic": "Thermoplastic",
         "Composite Layers": null,
         "Additives": {
@@ -32,7 +32,7 @@
                 "Weight %": null
             },
             "Flame Retardant": {
-                "Name": "Non-halogenated (compound not specified)",
+                "Name": "Phosphorus-based (compound not specified)",
                 "Weight %": null
             },
             "Colorant": {
