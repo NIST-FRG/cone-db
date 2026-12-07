@@ -1,6 +1,6 @@
 {
-    "Common Names": "high-impact polystyrene, brominated flame retardant (sample HIPS-BFR-9)",
-    "Material ID": "HIPS-BFR9-NISTTN1461",
+    "Common Names": "high-impact polystyrene, brominated flame retardant (sample HIPS-BFR-2)",
+    "Material ID": "HIPS-NISTIR7031-FRV1",
     "CAS Number": null,
     "Trade Name": null,
     "Model Number": null,
@@ -14,12 +14,12 @@
         "Finish": null,
         "Form": null,
         "Thickness": "1.6 mm and 3.2 mm",
-        "Notes": "Sample HIPS-BFR-9 of the FMEE electronic-housing plastics, Bundy & Ohlemiller, NIST TN 1461 (2004). Class code BFR: brominated flame retardant. Tested as 10 cm diameter disks in an aluminum pan at 50 kW/m2. Formulation not given in the data files."
+        "Notes": "Sample HIPS-BFR-2 of the FMEE electronic-housing plastics, Bundy & Ohlemiller, NIST TN 1461 (2004). Class code BFR: brominated flame retardant. Tested as 10 cm diameter disks in an aluminum pan at 50 kW/m2. Formulation not given in the data files."
     },
     "Categories": {
         "NFIRS": "Plastic",
         "Synthetic/ Natural/ Vegetation": "Synthetic",
-        "Copolymer/ Homopolymer/ Composite": null,
+        "Copolymer/ Homopolymer/ Composite": "Copolymer",
         "Thermoset/ Thermoplastic": "Thermoplastic",
         "Composite Layers": null,
         "Additives": {

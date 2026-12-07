@@ -1,6 +1,6 @@
 {
-    "Common Names": "poly(acrylonitrile butadiene styrene), brominated flame retardant (sample ABS-BFR-7)",
-    "Material ID": "ABS-BFR7-NISTTN1461",
+    "Common Names": "polypropylene, non-halogenated flame retardant (sample PP-NH-15)",
+    "Material ID": "Polypropylene-NISTIR7031-FRV5",
     "CAS Number": null,
     "Trade Name": null,
     "Model Number": null,
@@ -14,12 +14,12 @@
         "Finish": null,
         "Form": null,
         "Thickness": "1.6 mm and 3.2 mm",
-        "Notes": "Sample ABS-BFR-7 of the FMEE electronic-housing plastics, Bundy & Ohlemiller, NIST TN 1461 (2004). Class code BFR: brominated flame retardant. Tested as 10 cm diameter disks in an aluminum pan at 50 kW/m2. Formulation not given in the data files."
+        "Notes": "Sample PP-NH-15 of the FMEE electronic-housing plastics, Bundy & Ohlemiller, NIST TN 1461 (2004). Class code NH: non-halogenated flame retardant. Tested as 10 cm diameter disks in an aluminum pan at 50 kW/m2. Formulation not given in the data files."
     },
     "Categories": {
         "NFIRS": "Plastic",
         "Synthetic/ Natural/ Vegetation": "Synthetic",
-        "Copolymer/ Homopolymer/ Composite": "Copolymer",
+        "Copolymer/ Homopolymer/ Composite": "Homopolymer",
         "Thermoset/ Thermoplastic": "Thermoplastic",
         "Composite Layers": null,
         "Additives": {
@@ -32,7 +32,7 @@
                 "Weight %": null
             },
             "Flame Retardant": {
-                "Name": "Brominated (compound not specified)",
+                "Name": "Non-halogenated (compound not specified)",
                 "Weight %": null
             },
             "Colorant": {

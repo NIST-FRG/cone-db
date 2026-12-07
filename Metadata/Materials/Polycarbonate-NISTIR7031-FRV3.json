@@ -1,6 +1,6 @@
 {
-    "Common Names": "polycarbonate, no flame retardant (sample PC-NFR-4)",
-    "Material ID": "PC-NFR4-NISTTN1461",
+    "Common Names": "polycarbonate, brominated flame retardant (sample PC-BFR-10)",
+    "Material ID": "Polycarbonate-NISTIR7031-FRV3",
     "CAS Number": null,
     "Trade Name": null,
     "Model Number": null,
@@ -14,12 +14,12 @@
         "Finish": null,
         "Form": null,
         "Thickness": "1.6 mm and 3.2 mm",
-        "Notes": "Sample PC-NFR-4 of the FMEE electronic-housing plastics, Bundy & Ohlemiller, NIST TN 1461 (2004). Class code NFR: no flame retardant. Tested as 10 cm diameter disks in an aluminum pan at 50 kW/m2. Formulation not given in the data files."
+        "Notes": "Sample PC-BFR-10 of the FMEE electronic-housing plastics, Bundy & Ohlemiller, NIST TN 1461 (2004). Class code BFR: brominated flame retardant. Tested as 10 cm diameter disks in an aluminum pan at 50 kW/m2. Formulation not given in the data files."
     },
     "Categories": {
         "NFIRS": "Plastic",
         "Synthetic/ Natural/ Vegetation": "Synthetic",
-        "Copolymer/ Homopolymer/ Composite": null,
+        "Copolymer/ Homopolymer/ Composite": "Homopolymer",
         "Thermoset/ Thermoplastic": "Thermoplastic",
         "Composite Layers": null,
         "Additives": {
@@ -32,7 +32,7 @@
                 "Weight %": null
             },
             "Flame Retardant": {
-                "Name": null,
+                "Name": "Brominated (compound not specified)",
                 "Weight %": null
             },
             "Colorant": {

@@ -1,6 +1,6 @@
 {
-    "Common Names": "high-impact polystyrene, no flame retardant (sample HIPS-NFR-3)",
-    "Material ID": "HIPS-NFR3-NISTTN1461",
+    "Common Names": "polypropylene, non-halogenated flame retardant (sample PP-NH-12)",
+    "Material ID": "Polypropylene-NISTIR7031-FRV2",
     "CAS Number": null,
     "Trade Name": null,
     "Model Number": null,
@@ -14,12 +14,12 @@
         "Finish": null,
         "Form": null,
         "Thickness": "1.6 mm and 3.2 mm",
-        "Notes": "Sample HIPS-NFR-3 of the FMEE electronic-housing plastics, Bundy & Ohlemiller, NIST TN 1461 (2004). Class code NFR: no flame retardant. Tested as 10 cm diameter disks in an aluminum pan at 50 kW/m2. Formulation not given in the data files."
+        "Notes": "Sample PP-NH-12 of the FMEE electronic-housing plastics, Bundy & Ohlemiller, NIST TN 1461 (2004). Class code NH: non-halogenated flame retardant. Tested as 10 cm diameter disks in an aluminum pan at 50 kW/m2. Formulation not given in the data files."
     },
     "Categories": {
         "NFIRS": "Plastic",
         "Synthetic/ Natural/ Vegetation": "Synthetic",
-        "Copolymer/ Homopolymer/ Composite": null,
+        "Copolymer/ Homopolymer/ Composite": "Homopolymer",
         "Thermoset/ Thermoplastic": "Thermoplastic",
         "Composite Layers": null,
         "Additives": {
@@ -32,7 +32,7 @@
                 "Weight %": null
             },
             "Flame Retardant": {
-                "Name": null,
+                "Name": "Non-halogenated (compound not specified)",
                 "Weight %": null
             },
             "Colorant": {
