@@ -103,6 +103,7 @@
         "Post-test: nan"
     ],
     "Data Corrections": [
-        "Original filename in metadata (18040003) does not match actual filename (Uncoated No2 2nd series)"
+        "Original filename in metadata (18040003) does not match actual filename (Uncoated No2 2nd series)",
+        "2026-12-07 17:11:05: Mass data automatically tared by -1.19 g"
     ]
 }

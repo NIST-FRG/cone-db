@@ -133,5 +133,7 @@
         "11 OCT 85",
         "| 654. | 0.0285 | 0.02691 | 0.10291 | 444.7 | 522.33 |"
     ],
-    "Data Corrections": []
+    "Data Corrections": [
+        "2026-12-08 13:00:36: Mass data automatically tared by -0.46 g"
+    ]
 }

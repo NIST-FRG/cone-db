@@ -137,5 +137,7 @@
         "MF = 23.6 G",
         "TIGN = 25 S 9 JULY 85"
     ],
-    "Data Corrections": []
+    "Data Corrections": [
+        "2026-12-08 13:00:36: Mass data automatically tared by -1.21 g"
+    ]
 }

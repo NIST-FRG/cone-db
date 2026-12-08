@@ -157,5 +157,7 @@
         "T IGN.= 2 MIN 4 S",
         "21 JUNE 85"
     ],
-    "Data Corrections": []
+    "Data Corrections": [
+        "2026-12-08 13:00:36: Mass data automatically tared by -4.08 g"
+    ]
 }

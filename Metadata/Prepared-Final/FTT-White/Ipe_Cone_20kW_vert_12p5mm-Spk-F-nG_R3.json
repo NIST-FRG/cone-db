@@ -104,6 +104,7 @@
     ],
     "Data Corrections": [
         "Original filename in metadata (19020004) does not match actual filename (Ipe No3V)",
-        "2025-12-22 11:53:41: Data from -1s to 9s was removed"
+        "2025-12-22 11:53:41: Data from -1s to 9s was removed",
+        "2026-12-07 17:11:05: Mass data automatically tared by -0.73 g"
     ]
 }

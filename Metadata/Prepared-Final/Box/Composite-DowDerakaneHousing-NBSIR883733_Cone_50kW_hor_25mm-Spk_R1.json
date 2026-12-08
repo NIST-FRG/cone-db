@@ -138,5 +138,7 @@
         "TIGN = 187 S",
         "24 DEC 85"
     ],
-    "Data Corrections": []
+    "Data Corrections": [
+        "2026-12-08 13:00:36: Mass data automatically tared by -6.98 g"
+    ]
 }

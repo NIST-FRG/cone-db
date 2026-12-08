@@ -459,5 +459,7 @@
         "PAGE 1 OF 18",
         "</PAGE_NUMBER>"
     ],
-    "Data Corrections": []
+    "Data Corrections": [
+        "2026-12-08 13:00:35: Mass data automatically tared by -52.15 g"
+    ]
 }

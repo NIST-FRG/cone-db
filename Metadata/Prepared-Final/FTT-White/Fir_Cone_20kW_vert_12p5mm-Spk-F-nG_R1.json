@@ -104,6 +104,7 @@
     ],
     "Data Corrections": [
         "Original filename in metadata (19020011) does not match actual filename (Fir No1V)",
-        "2025-12-22 12:20:05: Data from -1s to 4s was removed"
+        "2025-12-22 12:20:05: Data from -1s to 4s was removed",
+        "2026-12-07 17:11:05: Mass data automatically tared by -1.34 g"
     ]
 }

@@ -103,6 +103,7 @@
         "Post-test: nan"
     ],
     "Data Corrections": [
-        "2025-12-22 16:35:44: Data from -1s to 3s was removed"
+        "2025-12-22 16:35:44: Data from -1s to 3s was removed",
+        "2026-12-07 17:11:05: Mass data automatically tared by -0.89 g"
     ]
 }

@@ -103,6 +103,7 @@
         "Post-test: nan"
     ],
     "Data Corrections": [
-        "Original filename in metadata (18110018) does not match actual filename (WUI red cedar NO1)"
+        "Original filename in metadata (18110018) does not match actual filename (WUI red cedar NO1)",
+        "2026-12-07 17:11:05: Mass data automatically tared by +0.19 g"
     ]
 }

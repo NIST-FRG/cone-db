@@ -103,6 +103,7 @@
         "Post-test: nan"
     ],
     "Data Corrections": [
-        "Original filename in metadata (18040012) does not match actual filename (Untreated pine 2 1st series 60 mm)"
+        "Original filename in metadata (18040012) does not match actual filename (Untreated pine 2 1st series 60 mm)",
+        "2026-12-07 17:11:05: Mass data automatically tared by -1.53 g"
     ]
 }
