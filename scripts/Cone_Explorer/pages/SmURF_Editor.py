@@ -498,6 +498,7 @@ if test_selection:
         column_cutoff_ranges = {}
 
         st.sidebar.header("Data Modification")
+        st.sidebar.subheader("Data Clipping")
         st.sidebar.write("Enter the time range of the data you would like to remove. \n Selections are inclusive.")
 
         cutoff_start = st.sidebar.number_input("Cut Off Data From Time (s)", value=-1)
@@ -527,7 +528,7 @@ if test_selection:
         )
         st.plotly_chart(fig)
         
-        st.sidebar.markdown("This button only saves data clipping, csv file modifications are saved separately")
+        st.sidebar.markdown("This button only saves data clipping, csv file modifications and data taring are saved separately")
         if st.sidebar.button("Save Clipped Data"):
             save_path = data_selection
             save_dir = save_path.parent
@@ -555,8 +556,58 @@ if test_selection:
                     json.dump(test_metadata, f, indent=4)
 
             st.sidebar.success(f"Data saved to {save_path}.")
+            st.rerun()
+        
+        if columns_to_graph in ['Mass (g)', 'MassPUA (g/m2)']:
+            st.sidebar.markdown("Mass Taring")
+            st.sidebar.write("Enter the sample mass and the time of the mass tare. The mass at this time will be tared to the entered sample mass. The offset will be applied to all mass data.")
+            mass_tare = st.sidebar.number_input("Enter Sample Mass (g)", value=mass)
+            valid_times = test_data["Time (s)"].dropna()
+            time_step = valid_times.diff().dropna().mode().iloc[0]
+
+            default_time = (
+                float(test_data.loc[test_data["Mass (g)"].first_valid_index(), "Time (s)"])
+                if test_data["Mass (g)"].first_valid_index() is not None
+                else float(valid_times.iloc[0])
+            )
+
+            tare_time = st.sidebar.number_input(
+                "Enter Time (s) of Mass Tare",
+                min_value=float(valid_times.iloc[0]),
+                max_value=float(valid_times.iloc[-1]),
+                value=default_time,
+                step=float(time_step),
+            )
+            if st.sidebar.button("Tare Mass"):
+                if mass_tare is not None and tare_time is not None:
+                    tare_index = data_copy['Time (s)'] == tare_time
+                    if tare_index.any() and not data_copy.loc[tare_index, 'Mass (g)'].isnull().any():
+                        save_path = data_selection
+                        save_dir = save_path.parent
+                        save_dir.mkdir(parents=True, exist_ok=True)
+                        columns = pd.read_csv(data_selection, nrows=0).columns.tolist()
+                        data_out = data_copy[columns].copy()
+                        original_mass_at_tare = data_copy.loc[tare_index, 'Mass (g)'].values[0]
+                        mass_offset = mass_tare - original_mass_at_tare
+                        data_out['Mass (g)'] += mass_offset
+                        data_out.dropna(how='all', inplace=True)
+                        data_out.to_csv(
+                            save_path,
+                            index=False,
+                        )
+                        test_metadata["Data Corrections"].append(f"{date}: Mass data manually tared by {mass_offset:+.2f} g")
+                        test_metadata['Manually Prepared'] = date
+                        with open(test_selection, "w") as f:
+                            json.dump(test_metadata, f, indent=4)
+                        st.success(f"Mass data tared to {mass_tare} g at {tare_time} s.")
+                        st.rerun()
+                    else:
+                        st.error(f"No data point found at {tare_time} s for mass taring.")
+                else:
+                    st.error("Please enter both sample mass and time of mass tare.")
     else:
         st.caption(f"⚠️ Warning: **{test_selection.stem}** does not contain **{columns_to_graph}** data.")
+
 
     if st.checkbox("Modify CSV File"):
         raw_data = pd.read_csv(data_selection)
@@ -895,7 +946,7 @@ def export_dialog(edited_df, original_metadata):
     if isinstance(date, datetime):
         dt_obj = date
     else:
-        formats = ["%d %b %Y", "%d %b %y", "%m/%d/%y", "%m/%d/%Y", "%Y-%m-%d", "%Y-%m-%dT%H:%M:%S", "%d-%m-%Y"]
+        formats = ["%d %b %Y", "%d %b %y", "%d %B %Y", "%d %B %y", "%m/%d/%y", "%m/%d/%Y", "%Y-%m-%d", "%Y-%m-%dT%H:%M:%S", "%d-%m-%Y"]
         for fmt in formats:
             try:
                 dt_obj = datetime.strptime(str(date), fmt)
@@ -946,8 +997,6 @@ def export_dialog(edited_df, original_metadata):
     except (TypeError, ValueError):
         heatflux = heatflux.replace(".", "p").replace(" ", "")
         
-
-    print(f"Heat Flux: {heatflux}")
     # Build filename parts
     filename_parts = [
         material_id,
@@ -991,6 +1040,77 @@ def export_dialog(edited_df, original_metadata):
         rounded_extras = round_thickness_in_string(original_extras)
         if original_extras != rounded_extras:
             thickness_rounded = True
+
+    #Check if mass needs to be tared and by what
+    #Tare Mass Column to Sample mass:
+    data = pd.read_csv(data_selection)
+
+    if "HRRPUA (kW/m2)" in data.columns and metadata.get("Surface Area (m2)"):
+        data["HRR (kW)"] = data["HRRPUA (kW/m2)"] * metadata["Surface Area (m2)"]
+        data.drop("HRRPUA (kW/m2)", inplace=True, axis=1)
+    if "MassPUA (g/m2)" in data.columns and metadata.get("Surface Area (m2)"):
+        data["Mass (g)"] = data["MassPUA (g/m2)"] * metadata["Surface Area (m2)"]
+        data.drop("MassPUA (g/m2)", inplace=True, axis=1)
+    elif "Mass LossPUA (g/m2)" in data.columns and metadata.get("Surface Area (m2)"):
+        data["Mass Loss (g)"] = data["Mass LossPUA (g/m2)"] * metadata["Surface Area (m2)"]
+        data.drop("Mass LossPUA (g/m2)", inplace=True, axis=1)
+    elif "MLRPUA (g/s-m2)" in data.columns and metadata.get("Surface Area (m2)"):
+        data["MLR (g/s)"] = data["MLRPUA (g/s-m2)"] * metadata["Surface Area (m2)"]
+        data.drop("MLRPUA (g/s-m2)", inplace=True, axis=1)
+    if "Mass Loss (g)" in data.columns and metadata.get("Sample Mass (g)"):
+        data["Mass (g)"] = metadata["Sample Mass (g)"] - data["Mass Loss (g)"]  
+        data.drop("Mass Loss (g)", inplace=True, axis=1)
+    if "Extinction Area (m2/kg)" in data.columns and "V Duct (m3/s)" in data.columns:
+            if "MLR (g/s)" not in data.columns:
+                dm_dt = safe_savgol_filter(
+                data["Mass (g)"].values,
+                window_length=int(0.08*len(data)) if len(data) >= 50 else 3,  # Adjust window length based on data size, minimum of 3
+                polyorder=2,
+                deriv=1,
+                delta=data['Time (s)'].diff().median(),
+                    )# Parameters for savgol filter based on Staggs paper
+                data['MLR (g/s)'] = (-1)*dm_dt
+
+            data['MLR (kg/s)'] = data['MLR (g/s)'] / 1000
+            data['K Smoke (1/m)'] =  (data["MLR (kg/s)"]* data["Extinction Area (m2/kg)"])/data["V Duct (m3/s)"]
+            if not data['K Smoke (1/m)'].isnull().all():
+                data.drop("Extinction Area (m2/kg)" ,inplace=True, axis=1)
+    elif "Smoke Production (m2/s)" in data.columns and "V Duct (m3/s)" in data.columns:
+        data['K Smoke (1/m)'] = data['Smoke Production (m2/s)'] / data['V Duct (m3/s)']
+        data.drop('Smoke Production (m2/s)' ,inplace=True, axis=1)
+
+    
+    max_column_order = [
+        "Time (s)", "Mass (g)", "HRR (kW)", "MFR (kg/s)", "T Duct (K)", "O2 (Vol fr)", "CO2 (Vol fr)", "CO (Vol fr)",
+        "K Smoke (1/m)", "V Duct (m3/s)", "Extinction Area (m2/kg)", "Smoke Production (m2/s)", "Mass Loss (g)", "Mass LossPUA (g/m2)", "MLR (g/s)", "MLRPUA (g/s-m2)",
+        "HRRPUA (kW/m2)", "H2O (Vol fr)", "H'Carbs (Vol fr)", "HCl (Vol fr)", "CO2 (kg/kg)", "CO (kg/kg)", "H2O (kg/kg)", "H'carbs (kg/kg)", "HCl (kg/kg)"
+    ]
+
+    extra_columns = ["V Duct (m3/s)", "Extinction Area (m2/kg)", "Smoke Production (m2/s)", "Mass Loss (g)", "Mass LossPUA (g/m2)", "MLR (g/s)", "MLRPUA (g/s-m2)",
+        "HRRPUA (kW/m2)", "H2O (Vol fr)", "H'Carbs (Vol fr)", "HCl (Vol fr)", "CO2 (kg/kg)", "CO (kg/kg)", "H2O (kg/kg)", "H'carbs (kg/kg)", "HCl (kg/kg)"
+    ]
+    reordered_data = pd.DataFrame()
+    for c in max_column_order:
+        if c in data.columns:
+            reordered_data[c] = data[c]
+    reordered_data.dropna(how='all', inplace=True)
+
+    sample_mass = metadata.get("Sample Mass (g)")
+    mass_offset = None
+    no_mass = None
+    no_mass_data = None
+    if sample_mass is not None and not any("tared by" in s for s in metadata.get("Data Corrections", [])) and reordered_data["Mass (g)"].notnull().all():
+        first_mass = reordered_data.loc[reordered_data["Mass (g)"].first_valid_index(), "Mass (g)"]
+        if first_mass is not None:
+            mass_offset = sample_mass - first_mass
+            reordered_data["Mass (g)"] += mass_offset
+            metadata["Data Corrections"].append(f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}: Mass data automatically tared by {mass_offset:+.2f} g")
+            metadata['Auto Prepared'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    elif reordered_data["Mass (g)"].isnull().all():
+        no_mass_data = True
+    elif sample_mass is None:
+        no_mass = True
+    
     
     # Show export summary
     st.subheader("Export Summary")
@@ -1010,6 +1130,16 @@ def export_dialog(edited_df, original_metadata):
         st.warning(f"⚠️ Missing optional parameters: {', '.join(missing_params)}")
     else:
         st.success("✓ All optional parameters present")
+    
+    if mass_offset is not None:
+        st.info(f"ℹ️ Mass data will be automatically tared by {mass_offset:+.2f} g to match Sample Mass (g) of {sample_mass} g. If this is incorrect, please manually tare the mass data.")
+    elif any("tared by" in s for s in metadata.get("Data Corrections", [])):
+        tare_note = next(s for s in metadata["Data Corrections"] if "tared by" in s)
+        st.success(f"✓ {tare_note}")
+    elif no_mass_data:
+        st.warning("⚠️ This test does not contain time resolved mass data.")
+    elif no_mass:
+        st.warning("⚠️ Sample Mass (g) is not provided, mass data will not be tared.")
     
     st.divider()
     
@@ -1050,7 +1180,13 @@ def export_dialog(edited_df, original_metadata):
                     st.error(f"No Report ID found in Report Name: {metadata['Report Name']}. Please ensure the format is 'ReportID: Report Title'.")
                     return
 
+                #Remove extra columns if they are all NaN
+                for c in extra_columns:
+                    if c in reordered_data.columns and reordered_data[c].isnull().all():
+                        reordered_data.drop(c, inplace=True, axis=1)
 
+                csv_filename = new_filename.replace(".json", ".csv")
+                reordered_data.to_csv(prepared_data_path / csv_filename, index=False)
                 # Rebuild metadata with Publications after Published
                 ordered_metadata = {}
                 for key, value in metadata.items():
@@ -1059,73 +1195,12 @@ def export_dialog(edited_df, original_metadata):
                         ordered_metadata['Publications'] = [report]
 
                 metadata = ordered_metadata
-                
                 with open(prepared_path / new_filename, "w") as f:
                     json.dump(metadata, f, indent=4)
                 with open(parsed_path / old_filename, "w") as f:
                     json.dump(metadata, f, indent=4)
                 with open(INPUT_DATA_PATH / old_filename, "w") as f:
                     json.dump(metadata, f, indent=4)
-
-                data = pd.read_csv(data_selection)
-
-                if "HRRPUA (kW/m2)" in data.columns and metadata.get("Surface Area (m2)"):
-                    data["HRR (kW)"] = data["HRRPUA (kW/m2)"] * metadata["Surface Area (m2)"]
-                    data.drop("HRRPUA (kW/m2)", inplace=True, axis=1)
-                if "MassPUA (g/m2)" in data.columns and metadata.get("Surface Area (m2)"):
-                    data["Mass (g)"] = data["MassPUA (g/m2)"] * metadata["Surface Area (m2)"]
-                    data.drop("MassPUA (g/m2)", inplace=True, axis=1)
-                elif "Mass LossPUA (g/m2)" in data.columns and metadata.get("Surface Area (m2)"):
-                    data["Mass Loss (g)"] = data["Mass LossPUA (g/m2)"] * metadata["Surface Area (m2)"]
-                    data.drop("Mass LossPUA (g/m2)", inplace=True, axis=1)
-                elif "MLRPUA (g/s-m2)" in data.columns and metadata.get("Surface Area (m2)"):
-                    data["MLR (g/s)"] = data["MLRPUA (g/s-m2)"] * metadata["Surface Area (m2)"]
-                    data.drop("MLRPUA (g/s-m2)", inplace=True, axis=1)
-                if "Mass Loss (g)" in data.columns and metadata.get("Sample Mass (g)"):
-                    data["Mass (g)"] = metadata["Sample Mass (g)"] - data["Mass Loss (g)"]  
-                    data.drop("Mass Loss (g)", inplace=True, axis=1)
-                if "Extinction Area (m2/kg)" in data.columns and "V Duct (m3/s)" in data.columns:
-                        if "MLR (g/s)" not in data.columns:
-                            dm_dt = safe_savgol_filter(
-                            data["Mass (g)"].values,
-                            window_length=int(0.08*len(data)) if len(data) >= 50 else 3,  # Adjust window length based on data size, minimum of 3
-                            polyorder=2,
-                            deriv=1,
-                            delta=data['Time (s)'].diff().median(),
-                              )# Parameters for savgol filter based on Staggs paper
-                            data['MLR (g/s)'] = (-1)*dm_dt
-
-                        data['MLR (kg/s)'] = data['MLR (g/s)'] / 1000
-                        data['K Smoke (1/m)'] =  (data["MLR (kg/s)"]* data["Extinction Area (m2/kg)"])/data["V Duct (m3/s)"]
-                        if not data['K Smoke (1/m)'].isnull().all():
-                            data.drop("Extinction Area (m2/kg)" ,inplace=True, axis=1)
-                elif "Smoke Production (m2/s)" in data.columns and "V Duct (m3/s)" in data.columns:
-                    data['K Smoke (1/m)'] = data['Smoke Production (m2/s)'] / data['V Duct (m3/s)']
-                    data.drop('Smoke Production (m2/s)' ,inplace=True, axis=1)
-
-                
-                max_column_order = [
-                    "Time (s)", "Mass (g)", "HRR (kW)", "MFR (kg/s)", "T Duct (K)", "O2 (Vol fr)", "CO2 (Vol fr)", "CO (Vol fr)",
-                    "K Smoke (1/m)", "V Duct (m3/s)", "Extinction Area (m2/kg)", "Smoke Production (m2/s)", "Mass Loss (g)", "Mass LossPUA (g/m2)", "MLR (g/s)", "MLRPUA (g/s-m2)",
-                    "HRRPUA (kW/m2)", "H2O (Vol fr)", "H'Carbs (Vol fr)", "HCl (Vol fr)", "CO2 (kg/kg)", "CO (kg/kg)", "H2O (kg/kg)", "H'carbs (kg/kg)", "HCl (kg/kg)"
-                ]
-
-                extra_columns = ["V Duct (m3/s)", "Extinction Area (m2/kg)", "Smoke Production (m2/s)", "Mass Loss (g)", "Mass LossPUA (g/m2)", "MLR (g/s)", "MLRPUA (g/s-m2)",
-                    "HRRPUA (kW/m2)", "H2O (Vol fr)", "H'Carbs (Vol fr)", "HCl (Vol fr)", "CO2 (kg/kg)", "CO (kg/kg)", "H2O (kg/kg)", "H'carbs (kg/kg)", "HCl (kg/kg)"
-                ]
-                reordered_data = pd.DataFrame()
-                for c in max_column_order:
-                    if c in data.columns:
-                        reordered_data[c] = data[c]
-                reordered_data.dropna(how='all', inplace=True)
-
-                #Remove extra columns if they are all NaN
-                for c in extra_columns:
-                    if c in reordered_data.columns and reordered_data[c].isnull().all():
-                        reordered_data.drop(c, inplace=True, axis=1)
-                
-                csv_filename = new_filename.replace(".json", ".csv")
-                reordered_data.to_csv(prepared_data_path / csv_filename, index=False)
                 
                 if "test_queue" in st.session_state and selected_test in st.session_state.test_queue:
                     st.session_state.test_queue.remove(selected_test)
