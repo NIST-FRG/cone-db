@@ -516,7 +516,53 @@ if material_selection:
                     with open(metadata_name_map[test_selection], "w") as f:
                         json.dump(test_metadata, f, indent=4)
             
+                if columns_to_graph in ['Mass (g)', 'MassPUA (g/m2)']:
+                        st.sidebar.markdown("Mass Taring")
+                        st.sidebar.write("Enter the sample mass and the time of the mass tare. The mass at this time will be tared to the entered sample mass. The offset will be applied to all mass data.")
+                        mass_tare = st.sidebar.number_input("Enter Sample Mass (g)", value=mass)
+                        valid_times = test_data["Time (s)"].dropna()
+                        time_step = valid_times.diff().dropna().mode().iloc[0]
             
+                        default_time = (
+                            float(test_data.loc[test_data["Mass (g)"].first_valid_index(), "Time (s)"])
+                            if test_data["Mass (g)"].first_valid_index() is not None
+                            else float(valid_times.iloc[0])
+                        )
+            
+                        tare_time = st.sidebar.number_input(
+                            "Enter Time (s) of Mass Tare",
+                            min_value=float(valid_times.iloc[0]),
+                            max_value=float(valid_times.iloc[-1]),
+                            value=default_time,
+                            step=float(time_step),
+                        )
+                        if st.sidebar.button("Tare Mass"):
+                            if mass_tare is not None and tare_time is not None:
+                                tare_index = data_copy['Time (s)'] == tare_time
+                                if tare_index.any() and not data_copy.loc[tare_index, 'Mass (g)'].isnull().any():
+                                    save_path = str(test_name_map[test_selection])
+                                    save_dir = Path(save_path).parent
+                                    save_dir.mkdir(parents=True, exist_ok=True)
+                                    columns = pd.read_csv(test_name_map[test_selection], nrows=0).columns.tolist()
+                                    data_out = data_copy[columns].copy()
+                                    original_mass_at_tare = data_copy.loc[tare_index, 'Mass (g)'].values[0]
+                                    mass_offset = mass_tare - original_mass_at_tare
+                                    data_out['Mass (g)'] += mass_offset
+                                    data_out.dropna(how='all', inplace=True)
+                                    data_out.to_csv(
+                                        save_path,
+                                        index=False,
+                                    )
+                                    test_metadata["Data Corrections"].append(f"{date}: Mass data manually tared by {mass_offset:+.2f} g")
+                                    test_metadata['Manually Prepared'] = date
+                                    with open(metadata_name_map[test_selection], "w") as f:
+                                        json.dump(test_metadata, f, indent=4)
+                                    st.success(f"Mass data tared to {mass_tare} g at {tare_time} s.")
+                                    st.rerun()
+                                else:
+                                    st.error(f"No data point found at {tare_time} s for mass taring.")
+                            else:
+                                st.error("Please enter both sample mass and time of mass tare.")
             else:
                 st.caption(f"⚠️ Warning: **{test_selection}** does not contain **{columns_to_graph}** data.")
         ########################################################################################################################################
