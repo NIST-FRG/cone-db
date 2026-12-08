@@ -272,5 +272,7 @@
         "NO IGNITION",
         "10 DEC 85"
     ],
-    "Data Corrections": []
+    "Data Corrections": [
+        "2026-12-08 13:00:36: Mass data automatically tared by +0.03 g"
+    ]
 }

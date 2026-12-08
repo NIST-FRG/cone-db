@@ -103,6 +103,7 @@
         "Post-test: start at ignition and not when I remove the shutters + not correct surface area"
     ],
     "Data Corrections": [
-        "Original filename in metadata (18040002) does not match actual filename (Uncoated No3)"
+        "Original filename in metadata (18040002) does not match actual filename (Uncoated No3)",
+        "2026-12-07 17:11:05: Mass data automatically tared by -4.78 g"
     ]
 }

@@ -200,5 +200,7 @@
         "I IGN.= 24 S",
         "** REREUN W/ CO:5000PPM=10V"
     ],
-    "Data Corrections": []
+    "Data Corrections": [
+        "2026-12-08 13:00:36: Mass data automatically tared by -8.72 g"
+    ]
 }

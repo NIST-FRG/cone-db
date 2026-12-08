@@ -103,6 +103,7 @@
         "Post-test: nan"
     ],
     "Data Corrections": [
-        "Original filename in metadata (18070053) does not match actual filename (Ebony No3)"
+        "Original filename in metadata (18070053) does not match actual filename (Ebony No3)",
+        "2026-12-07 17:11:05: Mass data automatically tared by +0.68 g"
     ]
 }

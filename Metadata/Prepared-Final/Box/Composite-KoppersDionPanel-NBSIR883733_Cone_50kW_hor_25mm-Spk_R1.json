@@ -134,6 +134,7 @@
     ],
     "Data Corrections": [
         "2026-04-14 14:28:03: Data from 785s to 785s was removed",
-        "2026-04-14 14:28:43: 785 was clipped, as it was a wild outlier"
+        "2026-04-14 14:28:43: 785 was clipped, as it was a wild outlier",
+        "2026-12-08 13:00:36: Mass data automatically tared by -0.35 g"
     ]
 }

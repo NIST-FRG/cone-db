@@ -133,5 +133,7 @@
         "# MCCK LP N-CAL/L.COTTON 25 KW/M2 HOR. (856)",
         "MC= 12.0 G/ MF= 0.0 G/ T IGN.= 11 S/ 23 OCT 84"
     ],
-    "Data Corrections": []
+    "Data Corrections": [
+        "2026-12-08 13:00:36: Mass data automatically tared by +0.15 g"
+    ]
 }

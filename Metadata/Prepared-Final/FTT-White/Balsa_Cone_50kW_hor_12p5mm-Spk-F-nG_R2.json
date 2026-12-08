@@ -104,6 +104,7 @@
     ],
     "Data Corrections": [
         "Original filename in metadata (18070023) does not match actual filename (Balsa No2)",
-        "2025-12-22 10:37:04: Data from -1s to 1s was removed"
+        "2025-12-22 10:37:04: Data from -1s to 1s was removed",
+        "2026-12-07 17:11:05: Mass data automatically tared by -0.89 g"
     ]
 }

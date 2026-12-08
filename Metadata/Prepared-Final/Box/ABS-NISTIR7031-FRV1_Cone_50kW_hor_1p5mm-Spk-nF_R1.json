@@ -162,5 +162,7 @@
         "Time to Sustained Ignition     :    40.16 secs",
         ""
     ],
-    "Data Corrections": []
+    "Data Corrections": [
+        "2026-12-08 13:00:35: Mass data automatically tared by -2.09 g"
+    ]
 }

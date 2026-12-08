@@ -103,6 +103,7 @@
         "Post-test: nan"
     ],
     "Data Corrections": [
-        "Original filename in metadata (18110043) does not match actual filename (Uncoated red cedar 40 kWm2)"
+        "Original filename in metadata (18110043) does not match actual filename (Uncoated red cedar 40 kWm2)",
+        "2026-12-07 17:11:05: Mass data automatically tared by -0.44 g"
     ]
 }

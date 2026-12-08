@@ -104,6 +104,7 @@
     ],
     "Data Corrections": [
         "Original filename in metadata (18110042) does not match actual filename (Uncoated red cedar 15 kwm2)",
-        "2025-12-22 17:44:55: Data from -1s to 5s was removed"
+        "2025-12-22 17:44:55: Data from -1s to 5s was removed",
+        "2026-12-07 17:11:05: Mass data automatically tared by +0.25 g"
     ]
 }
