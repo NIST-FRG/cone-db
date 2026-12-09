@@ -3,9 +3,9 @@
     "Material Name": "LSMNW-44",
     "Sample Mass (g)": 273.2,
     "Residual Mass (g)": 172.7,
-    "Replicate": 3,
+    "Replicate": 4,
     "Original Testname": "test2948_1107_001",
-    "Testname": "Cable-LSMNW44-NISTIR884003_Cone_100kW_hor_22mm-Spk-F-G_R3",
+    "Testname": "Cable-LSMNW44-NISTIR884003_Cone_100kW_hor_22mm-Spk-F-G_R4",
     "Thickness (mm)": 22.0,
     "Sample Description": null,
     "Specimen Prep": null,
@@ -20,7 +20,7 @@
     "Original Source": "Box/md_A",
     "Preparsed": "2026-02-06 15:47:54",
     "Parsed": "2026-02-27 16:18:36",
-    "Auto Prepared": "2026-12-08 13:00:35",
+    "Auto Prepared": null,
     "Manually Prepared": null,
     "SmURF": "2026-03-16 15:22:53",
     "Bad Data": null,
@@ -238,7 +238,5 @@
         "SOOT COLLECTED ON FILTER= 1.E-6 GRAMS",
         "---"
     ],
-    "Data Corrections": [
-        "2026-12-08 13:00:35: Mass data automatically tared by -1.10 g"
-    ]
+    "Data Corrections": []
 }
