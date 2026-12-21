@@ -2,57 +2,579 @@
 
 % Bibliography
 \usepackage[
-    backend=biber,
-    style=authoryear,
-    doi=true,
-    sorting=none,
-    sortcites=true,
-    maxbibnames=2,
-    minbibnames=1,
-    maxcitenames=2,
-    mincitenames=1,
-    citestyle=numeric-comp,
-    giveninits=true,
-    isbn=false,
-    date=year
+backend=biber,
+style=authoryear,
+doi=true,
+sorting=none,
+sortcites=true,
+maxbibnames=2,
+minbibnames=1,
+maxcitenames=2,
+mincitenames=1,
+citestyle=numeric-comp,
+giveninits=true,
+isbn=false,
+date=year
 ]{biblatex}
-\addbibresource{abstract.bib}
-
+\addbibresource{../Cone_References.bib}
 % For email linking
 \usepackage{hyperref}
 
-\title{ENFP 429 Abstrat Fall 2026}
+\title{ENFP429 NIST (National Institute of Standards and Technology) Abstract - Fall 2026}
 
 \author{Jacob Myers}
 
-\keywords{Cone Calorimeter, ignition, upholstery}
+\keywords{Cone Calorimeter, Heat Release Rate, Composite}
 \begin{document}
-\maketitle
-\section{Abstract}
-All materials have different properties when it comes to how they burn. Properties like how long it takes a material to ignite, how long it burns for when it does, and how much energy it puts off can all vary, sometimes drastically, between materials. These properties impact other qualities of an eventual fire, like how quickly it can spread and lead to flashover. It is important to product designers and engineers to understand the differences between these properties when they choose the materials to use in the construction of a product or building. One way that we test for these materials is with a cone calorimeter.
+	\maketitle
+	\section{Abstract}
+	Every material that people interact with in their daily lives burns a little bit differently. When choosing a material for use in any project, it can be important to understand what it takes for that material to begin burning, and how it will act once it does ignite, including things like how fast the fire will spread and how likely it is that the fire will spread at all. 
+	
+	One method of collecting this crucial data is the cone calorimeter. In this measurement tool, a piece of the material is placed under a cone shaped heating implement, in order to ensure that the material is heated evenly from above. The heating implement emits a known quantity of energy, and the time until the material ignites (t\_ign) is measured. Sometimes t\_ign measures pilot ignition, which is ignition with an additional hot spot held near the material within the cone. Once the material has ignited, rate at which heat is being released by the material, or heat release rate (HRR), is measured, usually through oxygen consumption. By measuring the concentration of oxygen in the air that is flowing into the calorimeter, and the concentration in the air that is flowing out, we can determine how many grams oxygen were consumed. Since oxygen consumption has a relatively constant heat of combustion, this allows us to determine the heat released from the burning material. Measurement of the air make up before and after exposure to the flame also allows us to take measurements of additional products like CO and CO2, which serve to indicate combustion efficiency. Heat of pyrolysis and heat of combustion, the energy required to break down a material and the energy released from its combustion with oxygen, respectively, are often measured. Other measurements such as mass yield are taken as well.
+	
+	Government agencies like NIST or the National Bureau of Standards have been performing these tests for decades, storing the results on many materials in boxes in offices. The overarching goal of this project is to take data from the cone calorimetry tests performed by NIST/the NBS over the past 40 years, currently stored in a physical form, and create a digital, searchable database. The intent is that if someone has a material that they wish to know the data for, they can easily find tests performed on that material in the past, along with the relevant test conditions and results.
+	
+	The first step of this process is digitization. The physical data sheets are scanned, and then AI tools are used to take the data from the scanned image and create a digital data file. This file is then parsed into two smaller files. One is referred to as the data file, which contains the data resulting from the tests, like mass and energy emission, and the other is the metadata file, which contains the details of the test, like what energy input level was used, what the starting mass and time were, and the orientation of the material. The next step is to check these data and metadata files for mistakes. The process of checking the data and metadata files against the original scanned documents and editing them to remove transcription errors is known as Systematic User Review of Files, or “SmURFing.” An additional part of SmURFing is creating a Material ID, a name for the files that contains the material and primary testing conditions so that anyone can easily find the test that best matches what they are looking for.
+	
+	My primary duty in my role is performing this SmURFing. I access data and metadata files for a given test, and check it against the information from the original scan. I edit it as necessary, and add a Material ID. I then upload this changed version to the central NIST repository for it to be manually checked over by NIST employees. My particular data has been on composite materials. 
+	
+	We have additionally been educated on the function of a cone calorimeter, as well as the type of data it collects, and how this data is usually represented. We have had additional instruction on how to identify patterns of mass loss curves in cone calorimeter data. We have learned how to work with GitHub, in connecting to a central repository, pulling it down, and uploading to it. LaTeX has been used, and we have learned how to utilize LaTeX to create a document. 
+	
+	
+	My SmURFing activities have been primarily focused on three documents. One of those documents is NISTIR 4649 \cite{NISTIR4649}, which focused on five plastics that were tested with a variety of fills and flame retardants. The specific formulations were designed by J. M. Huber Corporation/ Solem Division (SOLEM) and The Aluminum Company of America (ALCOA), with the percent composition of the fills listed in the reports. Within the report, the materials are listed via primary plastic and their fill or reta
+	
+	There were three different heat fluxes tested without the presence of a pilot igniter, a small hot spot held close to the material to initiate burning. There were also tests run at the 30 kW range with a spark igniter. The report deems the most important collected data values to be mass consumed (in our data, initial mass vs. residual mass), time to ignition (t\_ign), and peak rate of heat release (peak HRR). We care largely about time to ignition and mass yield, though peak heat release rate is not as forwardly important to SmURFing as the total heat curve.
+	
+	In terms of additives, there was an inert calcium carbonate filler, flame retardant ATH (Aluminum Trihydrate), flame retardant magnesium hydroxide and sodium aluminocarbonate, and halogenated/antimony oxides. Calcium Carbonate reduces the amount of present flammable material. ATH and Mg(OH)2 both inhibit burning thermodynamically, similar to sodium aluminocarbonates. The halogenated retardants interfere with oxidation.
 
-In a cone calorimeter, a known small mass of material is placed under a cone shaped heating device. This cone shape ensures that heating of the material is consistent over the material's surface. The cone emits a known quantity of energy into the material, known as the heat flux. From here, the time to the ignition of the material (t\_ign) is measured. Once ignition has occurred, the calorimeter measures various other properties of the material. The most notable of these properties is the heat release rate (HRR), or the rate at which energy is emitted from the burning material. The HRR is determined by a method known as oxygen consumption calorimetry. The consumption of oxygen in a combustion reaction requires a constant and known amount of energy per gram, known as its heat of combustion. By measuring the amount of oxygen in the air entering the calorimeter and the air exiting it, we can determine how much oxygen was consumed and use the heat of combustion to determine how much energy would have been needed for this consumption. Measuring the makeup of the gas going in and out of the ignition also allows us to test for the production of products such as soot and CO. Other properties like mass yield can be measured as well.
-
-Government agencies like NIST and its precursor the National Bureau of Standards have been performing these cone calorimetry tests on a variety of materials for decades. The main goal of the Cone Calorimetry Database project on which I am working is creation of a database that digitally houses these decades of tests, many of which were previously stored physically in boxes in a storage room, and allows people to search for desired materials. The goal is that any scientist or engineer can quickly and easily find the data that NIST and the NBS have spent so long collecting.
-
-The initial step of this process is digitization, converting the physical test files into a digital format. This is done with an AI tool known as LlamaAI, which produces a digital copy of the file. This file is then parsed into two smaller files. One of these files is known as the data file, and it contains the data collected from the cone calorimetry test, like the HRR or soot production. The other is called the metadata file, and it contains the conditions of the test, like the starting mass of the material or the heat flux. Following this comes a process known as the Systematic User Review of Files, or "SmURFing." SmURFing is a process that uses a specially designed data editor to check the data and metadata files against the original scanned file to check for mistakes that have been made in transcription and fix them. The SmURFing process also involves the creation of a Material ID, a specific name that identifies a specific material from a specific test. This name is what will allow the material to be found by users. It is also crucial that a Material Metadata file is made, a file that contains infomation on the materials that we use, like whether it's organic or synthetic and where it's produced.
-
-My primary role in this project/class is in the SmURFing of files. I receive a report that corresponds to numerous tests, and I find and compare those tests to the original file in order to check for mistakes. I then fix mistakes as needed, and add available additional information that was missed before, and add a Material ID. Following that, I upload the files to the NIST repository for a final check by NIST employees. My materials of interest this semester have consisted of some composites, but mostly of fabrics and plastics used in upholstery.
-
-My SmURFing activities this semester began with ADA168251 \cite{ADA168251}. This is a file that contains tests on numerous composites being tested for use as airplane panels. I completed the SmURFing of many of these files last semester, but some were missed and so I needed to go back and finish them. This required comparing the test data to similar tests found in the report, as the specific test numbers of the uncompleted tests are not found in the report itself. 
-
-The most notable data from this report was the t\_ign and heat release rate. This report also explicitly had edge protection for its tests, as edge burning is not a concern for these materials in their use case as airplane panels.
-
-My main focus on this semester has been on ASTMSTP882 \cite{babrauskas1985upholstery} and NBS Monograph 173 \cite{NBSMonograph173}. Both of these reports deal with materials used in upholstery, namely fabrics and plastics. The monograph does contain information from some of the tests originally mentioned in ASTMSTP882, which has required careful consideration when attributing tests.
-
-These files posed more of a challenge compared to the tests I SmURFed previously. There were very few test numbers mentioned in the reports, so determining which tests were actually matched with those reports required comparing the data obtained from the parsing stage with the details of the tests in the reports. There were some tests that seemed to match very closely to tests found in ASTMSTP882 but were part of tests with heat fluxes not mentioned in that report. I discussed this with the NIST employees who are managing my work, and we decided that we would include them for now as they seemed to contain relevant data.
-
-There is also less information than previous tests that I have SmURFed. The primary data that we have focused on with these tests was checking for initial and final mass, area of the tested material piece, and the heat flux. 
-
-On top of skills in SmURFing and analyzing the cone calorimetry data, I have learned other relevant information. I have learned in more detail how a cone calorimeter functions, and the process through which oxygen consumption calorimetry is performed and the data calculated. I have also gotten practice with the git workflow and management of files. Furthermore, I am further practicing the use of LaTeX for the construction of a document.
-
-
-\section{References}
-\printbibliography[heading=none]
-
+	
+	The other portion of my work focused primarily on two related documents. One was a report from Babrauskas and Krasny about the prediction of heat release rates from upholstered chairs \cite{babrauskas1985upholstery}. The other was NBS Monograph 173 \cite{NBSMonograph173}, a monograph that collected information from many tests, including the Babrauskas report. The materials being tested in these reports were upholstery portions, which usually consisted of some sort of plastic or neoprene padding covered in a fabric. These were burned together to mimic a burning piece of furniture. 
+	
+	The data collected in the Babrauskas report, as well as the relevant tests in the monograph, were peak mass loss rate and peak heat release rate. There are graphs in the report which imply that mass loss and heat release data were taken during the entire burning of the material and only the peaks in certain time buckets are being presented. 
+	
+	The monograph has data from many tests that deal with household cushioned items, but many are large scale testing that did involve the use of a cone calorimeter. For the sake of reporting the amount of expected tests, not all tables will taken into account from the monograph. Those that are deemed relevant will be recorded, and those will be the sections considered. 
+	
+	
+	
+	Report Summaries:\\
+	
+	NISTIR 4649: Data for Fire Hazard Assessment of Selected	Non-halogenated and Halogenated Fire Retardants; Report of Test FR 3983 \\
+	Harris Jr., R.H. and Babrauskas, V. and Levin, B. and Paabo, M. \\
+	Expected Number of Files: 128\\
+	Files SmURFed Successfully: 68\\
+	Files Found But Not SmURFed: 2\\
+	Files Not Found: 58 \\
+	
+	
+	NBS Monograph 173: Fire Behavior of Upholstered Furniture \\
+	Babrauskas, V. and Krasny J. \\
+	Expected Number of Files: 127\\
+	Files SmURFed Successfully: 83\\
+	Files Not SmURFed: 9 \\
+	Files Not Found: 35 \\
+	
+	Prediction of Upholstered Chair Heat Release Rates from Bench-Scale Measurements \\
+	Babrauskas, V. and Krasny, J.F. \\
+	Expected Number of Files: 129 \\
+	Files SmURFed Successfully: 75 \\
+	Files Not Found: 54 \\
+	
+	
+	
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{NISTIR 4649 Combustion Test Results}
+		\label{tab:combustion_results}
+		\begin{tabularx}{\textwidth}{|L|c|c|c|}
+			\hline
+			\tableheader{Series Name} & \subunithead{t}{ign}{s} & \subunithead{t}{flameout}{s} & \unithead{Residue Yield}{\%} \\
+			\hline
+			AcrPES\_30\_nIgn & NI** & NR* & 85.4 \\
+			\hline
+			AcrPES\_30\_Spk & NI & NR & 57.4 \\
+			\hline
+			BrPES\_30\_6mm\_Spk & 382 & NR & 65.7 \\
+			\hline
+			BrPES\_30\_6.5mm\_nIgn & NI & NR & NR \\
+			\hline
+			BrPES\_30\_Spk & 338 & NR & 66.3 \\
+			\hline
+			ClPES\_30\_6mm\_nIgn & NI & NR & NR \\
+			\hline
+			ClPES\_30\_6mm\_Spk & 234 & NR & 56.5 \\
+			\hline
+			ClPES\_30\_6mm\_Spk\_2 & 241 & NR & 57.7 \\
+			\hline
+			IsoPES\_30\_FRV1\_6mm\_nIgn & 333 & NR & 75.0 \\
+			\hline
+			IsoPES\_30\_FRV1\_6mm\_Spk & 236 & NR & 72.9 \\
+			\hline
+			IsoPES\_30\_FRV1\_6.5mm\_Spk & 192 & NR & 71.0 \\
+			\hline
+			IsoPES\_30\_FRV1\_6.5mm\_Spk\_2 & 191 & NR & 70.7 \\
+			\hline
+			IsoPES\_30\_FRV2\_6mm\_nIgn & NI & NR & NR \\
+			\hline
+			IsoPES\_30\_FRV2\_6mm\_Spk & 256 & NR & 60.7 \\
+			\hline
+			HDPE\_30\_FRV1\_nIgn & 286 & NR & 54.3 \\
+			\hline
+			HDPE\_30\_FRV1\_Spk & 224 & NR & 62.6 \\
+			\hline
+			HDPE\_100\_FRV2\_nIgn & 25 & NR & 43.3 \\
+			\hline
+			HDPE\_10\_FRV2\_nIgn & NI & NR & 99.6 \\
+			\hline
+			HDPE\_10\_FRV2\_Spk & NI & NR & 99.6 \\
+			\hline
+			HDPE\_30\_FRV2\_nIgn & NI & NR & 100.0 \\
+			\hline
+			HDPE\_30\_FRV2\_Spk & 178 & NR & 49.1 \\
+			\hline
+			HDPE\_100\_FRV3\_nIgn & 24 & NR & 0.0 \\
+			\hline
+			HDPE\_10\_FRV3\_nIgn & NI & NR & 85.6 \\
+			\hline
+			HDPE\_10\_FRV3\_nIgn\_2 & NI & NR & 99.8 \\
+			\hline
+			HDPE\_10\_FRV3\_Spk & NI & NR & 99.6 \\
+			\hline
+			HDPE\_10\_FRV3\_Spk\_2 & NI & NR & 99.5 \\
+			\hline
+			HDPE\_30\_FRV3\_3mm\_Spk & 112 & NR & 0.3 \\
+			\hline
+			HDPE\_30\_FRV3\_nIgn & 360 & NR & 10.2 \\
+			\hline
+			HDPE\_30\_FRV3\_nIgn\_2 & 377 & NR & 0.0 \\
+			\hline
+			HDPE\_30\_FRV3\_Spk & 295 & NR & 0.2 \\
+			\hline
+			HDPE\_30\_FRV3\_Spk\_2 & 150 & NR & 10.9 \\
+			\hline
+			HDPE\_30\_FRV4\_4.5mm\_nIgn & 376 & NR & 51.6 \\
+			\hline
+			HDPE\_30\_FRV4\_4.5mm\_Spk & 218 & NR & 43.3 \\
+			\hline
+			HDPE\_30\_FRV5\_nIgn & NI & NR & 81.2 \\
+			\hline
+			HDPE\_30\_FRV5\_Spk & 330 & NR & 44.1 \\
+			\hline
+			HDPE\_100\_nIgn & 24 & NR & 16.4 \\
+			\hline
+			HDPE\_10\_nIgn & NI & NR & 99.9 \\
+			\hline
+			HDPE\_10\_Spk & NI & NR & 99.8 \\
+			\hline
+			HDPE\_30\_nIgn & 205 & NR & 11.7 \\
+			\hline
+			HDPE\_30\_Spk & 168 & NR & 12.3 \\
+			\hline
+			LDPE\_30\_FRV1\_3mm\_nIgn & 293 & NR & 51.9 \\
+			\hline
+			LDPE\_30\_FRV1\_3.5mm\_Spk & 141 & NR & 36.7 \\
+			\hline
+			LDPE\_30\_FRV2\_3.5mm\_Spk & 126 & NR & 41.5 \\
+			\hline
+			LDPE\_30\_FRV2\_4mm\_nIgn & 177 & NR & 45.7 \\
+			\hline
+			LDPE\_30\_FRV3\_4mm\_nIgn & NI & NR & NR \\
+			\hline
+			LDPE\_30\_FRV3\_4.5mm\_Spk & 111 & NR & 39.1 \\
+			\hline
+			PP\_30\_FRV1\_nIgn & NI & NR & 67.5 \\
+			\hline
+			PP\_30\_FRV1\_Spk & 104 & NR & 63.4 \\
+			\hline
+			PP\_30\_FRV2\_nIgn & NI & NR & 12.3 \\
+			\hline
+			PP\_30\_FRV2\_Spk & 154 & NR & 43.4 \\
+			\hline
+			PP\_30\_FRV3\_4mm\_Spk & 91 & NR & 3.5 \\
+			\hline
+			PP\_30\_FRV3\_4.5mm\_nIgn & 272 & NR & 33.8 \\
+			\hline
+			PP\_30\_FRV3\_5mm\_Spk & 151 & NR & 7.4 \\
+			\hline
+			PP\_30\_nIgn & 209 & NR & 14.4 \\
+			\hline
+			PP\_30\_Spk & 83 & NR & 13.9 \\
+			\hline
+			RPVC\_30\_FRV1\_3.5mm\_nIgn & NI & NR & NR \\
+			\hline
+			RPVC\_30\_FRV1\_3.5mm\_Spk & 117 & NR & 38.4 \\
+			\hline
+			XLLDPE\_30\_FRV3\_6mm\_Spk & 303 & NR & 29.9 \\
+			\hline
+			XLPE\_30\_FRV1\_6.5mm\_nIgn & NI & NR & NR \\
+			\hline
+			XLPE\_30\_FRV1\_6.5mm\_Spk & 388 & NR & 38.7 \\
+			\hline
+			XLPE\_30\_FRV2\_6.5mm\_nIgn & NI & NR & NR \\
+			\hline
+			XLPE\_30\_FRV2\_6.5mm\_Spk & 328 & NR & 45.4 \\
+			\hline
+			XLPE\_30\_FRV3\_6mm\_nIgn & 522 & NR & 42.6 \\
+			\hline
+			XLPE\_30\_FRV3\_6mm\_Spk & 323 & NR & 31.1 \\
+			\hline
+			XLPE\_30\_FRV3\_6mm\_Spk\_2 & 215 & NR & 12.6 \\
+			\hline
+			XLPE\_30\_FRV4\_6mm\_Spk & 352 & NR & 52.2 \\
+			\hline
+			XLPE\_30\_FRV4\_6.5mm\_nIgn & NI & NR & NR \\
+			\hline
+			XLPE\_30\_FRV4\_6.5mm\_Spk & 314 & NR & 45.3 \\
+			\hline
+		\end{tabularx}
+	\end{table}
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{NBS Monograph 173 Combustion Test Results}
+		\label{tab:combustion_results_2}
+		\begin{tabularx}{\textwidth}{|L|c|c|c|}
+			\hline
+			\tableheader{Series Name} & \subunithead{t}{ign}{s} & \subunithead{t}{flameout}{s} & \unithead{Residue Yield}{\%} \\
+			\hline
+			PUFoam\_25\_1 & NR & NR & NR \\
+			\hline
+			PUFoam\_25\_2 & NR & NR & NR \\
+			\hline
+			PUFoam\_25\_3 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_25\_1 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_25\_2 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_25\_3 & NR & NR & NR \\
+			\hline
+			CotBat\_HeavyCotton\_10\_1 & 102 & NR & 66.1 \\
+			\hline
+			CotBat\_HeavyCotton\_10\_2 & 117 & NR & 34.1 \\
+			\hline
+			CotBat\_HeavyCotton\_25 & 35 & NR & 16.7 \\
+			\hline
+			CotBat\_LightOlefin\_10 & 71 & NR & 11.2 \\
+			\hline
+			CotBat\_LightOlefin\_25 & 22 & NR & 19.4 \\
+			\hline
+			CotBat\_Olefin\_10 & 69 & NR & 42.1 \\
+			\hline
+			CotBat\_Olefin\_15 & NR & NR & NR \\
+			\hline
+			CotBat\_Olefin\_25 & 22 & NR & 26.9 \\
+			\hline
+			CotBatFR\_HeavyCotton\_25 & 32 & NR & 5.1 \\
+			\hline
+			CotBatFR\_Olefin\_25 & 20 & NR & 15.5 \\
+			\hline
+			Neoprene\_HeavyCotton\_10\_1 & 194 & NR & 91.0 \\
+			\hline
+			Neoprene\_HeavyCotton\_10\_2 & 195 & NR & 85.1 \\
+			\hline
+			Neoprene\_HeavyCotton\_25 & 35 & NR & 52.6 \\
+			\hline
+			Neoprene\_LightCotton\_25 & 22 & NR & 48.3 \\
+			\hline
+			Neoprene\_LightOlefin\_10 & 138 & NR & 95.6 \\
+			\hline
+			Neoprene\_LightOlefin\_25 & 19 & NR & 62.4 \\
+			\hline
+			Neoprene\_Olefin\_10 & 142 & NR & 95.4 \\
+			\hline
+			Neoprene\_Olefin\_15 & 46 & NR & 90.2 \\
+			\hline
+			Neoprene\_Wool\_100\_1 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_100\_2 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_100\_3 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_10 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_15 & 98 & NR & 93.8 \\
+			\hline
+			Neoprene\_Wool\_17 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_18 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_20 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_25\_1 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_25\_2 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_25\_3 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_30\_1 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_30\_2 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_40\_1 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_40\_2 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_40\_3 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_50\_1 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_50\_2 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_50\_3 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_60\_1 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_60\_2 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_60\_3 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_70\_1 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_70\_2 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_70\_3 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_80\_1 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_80\_2 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_80\_3 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_90\_1 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_90\_2 & NR & NR & NR \\
+			\hline
+			Neoprene\_Wool\_90\_3 & NR & NR & NR \\
+			\hline
+			PUFoam\_HeavyCotton\_10\_1 & 124 & NR & 54.7 \\
+			\hline
+			PUFoam\_HeavyCotton\_10\_2 & 107 & NR & 24.5 \\
+			\hline
+			PUFoam\_HeavyCotton\_25\_1 & 26 & NR & 4.2 \\
+			\hline
+			PUFoam\_HeavyCotton\_25\_2 & 36 & NR & 5.5 \\
+			\hline
+			PUFoam\_HeavyCotton\_35 & 17 & NR & 1.7 \\
+			\hline
+			PUFoam\_HeavyOlefin\_25 & 24 & NR & 8.4 \\
+			\hline
+			PUFoam\_LightCotton\_25 & 11 & NR & 100.0 \\
+			\hline
+			PUFoam\_LightOlefin\_10 & 84 & NR & 16.2 \\
+			\hline
+			PUFoam\_LightOlefin\_25\_1 & 15 & NR & 12.3 \\
+			\hline
+			PUFoam\_LightOlefin\_25\_2 & 15 & NR & 17.8 \\
+			\hline
+			PUFoam\_Olefin\_10 & 26 & NR & 17.3 \\
+			\hline
+			PUFoam\_Olefin\_35 & 7 & NR & 13.7 \\
+			\hline
+			PUFoam\_Wool\_15\_1 & 87 & NR & 18.9 \\
+			\hline
+			PUFoam\_Wool\_15\_2 & NR & NR & 83.6 \\
+			\hline
+			PUFoam\_Wool\_25\_1 & 4 & NR & 0.0 \\
+			\hline
+			PUFoam\_Wool\_25\_2 & 6 & NR & 0.0 \\
+			\hline
+			PUFoamFR\_HeavyCotton\_25\_1 & 33 & NR & 10.6 \\
+			\hline
+			PUFoamFR\_HeavyCotton\_25\_2 & 31 & NR & 0.3 \\
+			\hline
+			PUFoamFR\_HeavyCotton\_35 & 13 & NR & 10.8 \\
+			\hline
+			PUFoamFR\_HeavyOlefin\_25\_1 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_HeavyOlefin\_25\_2 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_HeavyOlefin\_25\_3 & 59 & NR & 7.4 \\
+			\hline
+			PUFoamFR\_LightCotton\_25\_1 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_LightCotton\_25\_2 & 15 & NR & 12.3 \\
+			\hline
+			PUFoamFR\_LightOlefin\_25\_1 & 23 & NR & 16.5 \\
+			\hline
+			PUFoamFR\_LightOlefin\_25\_2 & 21 & NR & 12.9 \\
+			\hline
+			PUFoamFR\_Wool\_25\_1 & 13 & NR & 0.0 \\
+			\hline
+			PUFoamFR\_Wool\_25\_2 & 6 & NR & 0.8 \\
+			\hline
+		\end{tabularx}
+	\end{table}
+	
+	\begin{table}[htbp]
+	\centering
+	\caption{Upholstery Prediction Report Combustion Test Results}
+	\label{tab:combustion_results_3}
+	\begin{tabularx}{\textwidth}{|L|c|c|c|}
+			\hline
+			\tableheader{Series Name} & \subunithead{t}{ign}{s} & \subunithead{t}{flameout}{s} & \unithead{Residue Yield}{\%} \\
+			\hline
+			CottonBatting\_Cotton\_25\_1 & NR & NR & NR \\
+			\hline
+			CottonBatting\_Cotton\_25\_2 & NR & NR & NR \\
+			\hline
+			CottonBatting\_Cotton\_25\_3 & NR & NR & NR \\
+			\hline
+			CottonBatting\_Cotton\_30\_1 & NR & NR & NR \\
+			\hline
+			CottonBatting\_Cotton\_30\_2 & NR & NR & NR \\
+			\hline
+			CottonBatting\_Cotton\_30\_3 & NR & NR & NR \\
+			\hline
+			CottonBatting\_Cotton\_40\_nSpk\_3 & NR & NR & NR \\
+			\hline
+			CottonBatting\_Cotton\_40\_1 & NR & NR & NR \\
+			\hline
+			CottonBatting\_Cotton\_40\_2 & NR & NR & NR \\
+			\hline
+			CottonBatting\_Cotton\_50\_1 & NR & NR & NR \\
+			\hline
+			CottonBatting\_Polyolefin\_25\_1 & NR & NR & NR \\
+			\hline
+			CottonBatting\_Polyolefin\_50\_1 & NR & NR & NR \\
+			\hline
+			CottonBattingFR\_Cotton\_25\_1 & NR & NR & NR \\
+			\hline
+			CottonBattingFR\_Cotton\_30\_1 & NR & NR & NR \\
+			\hline
+			CottonBattingFR\_Cotton\_50\_1 & NR & NR & NR \\
+			\hline
+			CottonBattingFR\_Cotton\_40\_1 & NR & NR & NR \\
+			\hline
+			CottonBattingFR\_Polyolefin\_25\_1 & NR & NR & NR \\
+			\hline
+			CottonBattingFR\_Polyolefin\_30\_1 & NR & NR & NR \\
+			\hline
+			CottonBattingFR\_Polyolefin\_40\_1 & NR & NR & NR \\
+			\hline
+			CottonBattingFR\_Polyolefin\_50\_1 & NR & NR & NR \\
+			\hline
+			PUFoam\_Cotton\_12\_1 & NR & NR & NR \\
+			\hline
+			PUFoam\_Cotton\_25\_1 & NR & NR & NR \\
+			\hline
+			PUFoam\_Cotton\_25\_2 & NR & NR & NR \\
+			\hline
+			PUFoam\_Cotton\_25\_3 & NR & NR & NR \\
+			\hline
+			PUFoam\_Cotton\_25\_4 & NR & NR & NR \\
+			\hline
+			PUFoam\_Cotton\_30\_1 & NR & NR & NR \\
+			\hline
+			PUFoam\_Cotton\_30\_2 & NR & NR & NR \\
+			\hline
+			PUFoam\_Cotton\_40\_1 & NR & NR & NR \\
+			\hline
+			PUFoam\_Cotton\_40\_2 & NR & NR & NR \\
+			\hline
+			PUFoam\_Cotton\_50\_1 & NR & NR & NR \\
+			\hline
+			PUFoam\_Cotton\_50\_2 & NR & NR & NR \\
+			\hline
+			PUFoam\_Cotton\_8\_1 & NR & NR & NR \\
+			\hline
+			PUFoam\_Polyolefin\_12\_1 & NR & NR & NR \\
+			\hline
+			PUFoam\_Polyolefin\_25\_1 & NR & NR & NR \\
+			\hline
+			PUFoam\_Polyolefin\_25\_2 & NR & NR & NR \\
+			\hline
+			PUFoam\_Polyolefin\_25\_3 & NR & NR & NR \\
+			\hline
+			PUFoam\_Polyolefin\_25\_4 & NR & NR & NR \\
+			\hline
+			PUFoam\_Polyolefin\_25\_5 & NR & NR & NR \\
+			\hline
+			PUFoam\_Polyolefin\_25\_6 & NR & NR & NR \\
+			\hline
+			PUFoam\_Polyolefin\_30\_1 & NR & NR & NR \\
+			\hline
+			PUFoam\_Polyolefin\_30\_2 & NR & NR & NR \\
+			\hline
+			PUFoam\_Polyolefin\_30\_3 & NR & NR & NR \\
+			\hline
+			PUFoam\_Polyolefin\_30\_4 & NR & NR & NR \\
+			\hline
+			PUFoam\_Polyolefin\_40\_1 & NR & NR & NR \\
+			\hline
+			PUFoam\_Polyolefin\_40\_2 & NR & NR & NR \\
+			\hline
+			PUFoam\_Polyolefin\_50\_1 & NR & NR & NR \\
+			\hline
+			PUFoam\_Polyolefin\_50\_2 & NR & NR & NR \\
+			\hline
+			PUFoam\_Polyolefin\_50\_3 & NR & NR & NR \\
+			\hline
+			PUFoam\_Polyolefin\_50\_4 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Cotton\_10\_1 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Cotton\_12\_1 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Cotton\_25\_1 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Cotton\_25\_2 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Cotton\_25\_3 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Cotton\_30\_1 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Cotton\_30\_2 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Cotton\_40\_1 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Cotton\_40\_2 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Cotton\_50\_1 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Cotton\_50\_2 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Cotton\_8\_1 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Polyolefin\_16\_1 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Polyolefin\_17\_1 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Polyolefin\_25\_1 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Polyolefin\_25\_2 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Polyolefin\_25\_3 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Polyolefin\_25\_4 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Polyolefin\_25\_5 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Polyolefin\_25\_6 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Polyolefin\_30\_1 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Polyolefin\_30\_2 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Polyolefin\_40\_1 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Polyolefin\_40\_2 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Polyolefin\_50\_1 & NR & NR & NR \\
+			\hline
+			PUFoamFR\_Polyolefin\_50\_2 & NR & NR & NR \\
+			\hline
+	\end{tabularx}
+\end{table}
+	
+	*NR is used when data was unavailable within the report \\
+	**N.I. is used when no ignition was observed \\
+	
+	
+	
+	
+	
+	\section{References}
+	\printbibliography[heading=none]
+	
 \end{document}
